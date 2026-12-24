@@ -1,0 +1,5 @@
+Derhan Connect 3DS - Pretendo Edition V2
+Auteur: Derhanozturk
+Cible: Nintendo 2DS classique / 3DS
+Langage: C / libctru
+Etat: prototype hors ligne; Pretendo non connecte

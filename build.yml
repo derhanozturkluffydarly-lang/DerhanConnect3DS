@@ -1,0 +1,23 @@
+name: Build Derhan Connect 3DS
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkitarm:latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile homebrew
+        run: |
+          make
+          mkdir -p release
+          find . -maxdepth 3 -type f \( -name "*.3dsx" -o -name "*.elf" -o -name "*.smdh" \) -exec cp {} release/ \;
+      - uses: actions/upload-artifact@v4
+        with:
+          name: DerhanConnect3DS-homebrew
+          path: release/
